@@ -4,5 +4,5 @@ FROM php:8.4-apache
 # Copie des fichiers du site internet
 COPY site/ /var/www/html/
 
-# Port du serveur web
+# Apache écoute sur le port 80 dans le conteneur, publié sur le port 8081 côté Ubuntu au lancement.
 EXPOSE 80
