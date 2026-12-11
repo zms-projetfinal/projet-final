@@ -24,5 +24,14 @@ total=$(printf '%s\n' "$requests" | wc -l | tr -d '[:space:]')
 # Compter les codes 404 dans la neuvième colonne, y compris si le compte vaut zéro.
 errors=$(printf '%s\n' "$requests" | cut -d ' ' -f9 | awk '$0 == "404" { count++ } END { print count+0 }')
 
-# Afficher les compteurs.
-printf 'Requêtes : %s\nErreurs 404 : %s\n' "$total" "$errors"
+# Classer les valeurs par fréquence, puis garder la première.
+most_frequent() {
+    LC_ALL=C sort | uniq -c | LC_ALL=C sort -rn | { head -n 1; cat >/dev/null; } | awk '{ print $2 }'
+}
+
+# L'IP est dans la première colonne, la page dans la septième.
+ip=$(printf '%s\n' "$requests" | cut -d ' ' -f1 | most_frequent)
+page=$(printf '%s\n' "$requests" | cut -d ' ' -f7 | most_frequent)
+
+# Afficher les quatre indicateurs demandés.
+printf 'Requêtes : %s\nErreurs 404 : %s\nIP la plus active : %s\nPage la plus demandée : %s\n' "$total" "$errors" "$ip" "$page"
