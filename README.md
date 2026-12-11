@@ -37,3 +37,23 @@ curl http://zms.test:8081/
 ```
 
 Le domaine `zms.test` est configuré dans Ubuntu. Depuis le navigateur du Mac, utiliser l’adresse IP de la VM indiquée par `multipass list`, avec le port 8081.
+
+## Scripts
+
+- `deploy.sh` vérifie l’accès à Docker, récupère les modifications, reconstruit l’image, remplace le conteneur `site` et vérifie que le site répond.
+- `stats.sh` affiche le nombre de requêtes, le nombre de 404, l’IP la plus active et la page la plus demandée à partir des journaux Apache. Il utilise le conteneur `site` par défaut et accepte un autre nom en argument.
+
+Pour alimenter les statistiques, visiter plusieurs pages et provoquer une erreur 404 :
+
+```bash
+curl -s -o /dev/null http://zms.test:8081/
+curl -s -o /dev/null http://zms.test:8081/contact.html
+curl -s -o /dev/null -w '%{http_code}\n' http://zms.test:8081/page-inexistante
+./scripts/stats.sh
+```
+
+## Répartition
+
+- Mathis a ouvert les PR du site, du Dockerfile, du script de déploiement et du script de statistiques.
+- Zineddine a relu les PR du site et du Dockerfile.
+- Sami a relu les PR des scripts de déploiement et de statistiques.
