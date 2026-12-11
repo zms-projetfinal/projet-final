@@ -68,7 +68,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://zms.test:8081/page-inexistante
 ## Répartition
 
 - Mathis a ouvert les PR du site, du Dockerfile, du script de déploiement et du script de statistiques.
-- Zineddine a relu les PR du site et du Dockerfile.
+- Zineddine a relu les PR du site et du Dockerfile et du README.
 - Sami a relu les PR des scripts de déploiement et de statistiques.
 
 ## Captures de validation
