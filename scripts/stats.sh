@@ -1,3 +1,4 @@
+
 #!/usr/bin/env bash
 
 # Signaler les erreurs, y compris dans les pipelines.
@@ -26,6 +27,8 @@ errors=$(printf '%s\n' "$requests" | cut -d ' ' -f9 | awk '$0 == "404" { count++
 
 # Classer les valeurs par fréquence, puis garder la première.
 most_frequent() {
+    # head garde le résultat le plus fréquent. cat lit le reste pour éviter
+    # que sort reçoive SIGPIPE, ce qui ferait échouer le pipeline avec pipefail.
     LC_ALL=C sort | uniq -c | LC_ALL=C sort -rn | { head -n 1; cat >/dev/null; } | awk '{ print $2 }'
 }
 
