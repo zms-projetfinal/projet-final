@@ -1,4 +1,4 @@
-# Linux Lab
+# Linux Lab - Déploiement sur Ubuntu
 
 Projet final Linux, GitHub et Docker. Le site se trouve dans `site/` et tourne avec Apache dans un conteneur basé sur `php:8.4-apache`. Docker publie le port 80 du conteneur sur le port 8081 d’Ubuntu.
 
