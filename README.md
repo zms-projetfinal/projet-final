@@ -1,7 +1,8 @@
-# Linux Lab
+# Linux Lab - Déploiement sur Ubuntu
 
 Projet final Linux, GitHub et Docker. Le site se trouve dans `site/` et tourne avec Apache dans un conteneur basé sur `php:8.4-apache`. Docker publie le port 80 du conteneur sur le port 8081 d’Ubuntu.
 
+[Voir les étapes d’installation](#installation-sur-ubuntu)
 ## Installation sur Ubuntu
 
 Installer Git, Docker et curl si ces outils manquent. Sur Ubuntu avec systemd, par exemple dans une VM Multipass :
@@ -67,7 +68,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://zms.test:8081/page-inexistante
 ## Répartition
 
 - Mathis a ouvert les PR du site, du Dockerfile, du script de déploiement et du script de statistiques.
-- Zineddine a relu les PR du site et du Dockerfile.
+- Zineddine a relu les PR du site et du Dockerfile et du README.
 - Sami a relu les PR des scripts de déploiement et de statistiques.
 
 ## Captures de validation
