@@ -2,6 +2,7 @@
 
 Projet final Linux, GitHub et Docker. Le site se trouve dans `site/` et tourne avec Apache dans un conteneur basé sur `php:8.4-apache`. Docker publie le port 80 du conteneur sur le port 8081 d’Ubuntu.
 
+[Voir les étapes d'installations] (#installation-sur-ubuntu)
 ## Installation sur Ubuntu
 
 Installer Git, Docker et curl si ces outils manquent. Sur Ubuntu avec systemd, par exemple dans une VM Multipass :
