@@ -1,4 +1,4 @@
-# Linux Lab - Déploiement sur Ubuntu
+# Linux Lab — GitHub, Docker et Ubuntu
 
 Projet final Linux, GitHub et Docker. Le site se trouve dans `site/` et tourne avec Apache dans un conteneur basé sur `php:8.4-apache`. Docker publie le port 80 du conteneur sur le port 8081 d’Ubuntu.
 
@@ -52,6 +52,7 @@ curl http://zms.test:8081/
 Le domaine `zms.test` est configuré dans Ubuntu. Depuis le navigateur du Mac, utiliser l’adresse IP de la VM indiquée par `multipass list`, avec le port 8081.
 
 ## Scripts
+Pour choisir explicitement le conteneur `site`, lancer `./scripts/stats.sh site`.
 
 - `deploy.sh` vérifie l’accès à Docker, récupère les modifications, reconstruit l’image, remplace le conteneur `site` et vérifie que le site répond.
 - `stats.sh` affiche le nombre de requêtes, le nombre de 404, l’IP la plus active et la page la plus demandée à partir des journaux Apache. Il utilise le conteneur `site` par défaut et accepte un autre nom en argument.
@@ -74,6 +75,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://zms.test:8081/page-inexistante
 ## Captures de validation
 
 Ces images reprennent les sorties des commandes exécutées sur Ubuntu.
+Le test a volontairement généré une erreur 404
 
 ### Déploiement
 
