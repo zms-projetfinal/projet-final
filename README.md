@@ -52,7 +52,7 @@ curl http://zms.test:8081/
 Le domaine `zms.test` est configuré dans Ubuntu. Depuis le navigateur du Mac, utiliser l’adresse IP de la VM indiquée par `multipass list`, avec le port 8081.
 
 ## Scripts
-./scripts/stats.sh site
+Pour choisir explicitement le conteneur `site`, lancer `./scripts/stats.sh site`.
 
 - `deploy.sh` vérifie l’accès à Docker, récupère les modifications, reconstruit l’image, remplace le conteneur `site` et vérifie que le site répond.
 - `stats.sh` affiche le nombre de requêtes, le nombre de 404, l’IP la plus active et la page la plus demandée à partir des journaux Apache. Il utilise le conteneur `site` par défaut et accepte un autre nom en argument.
