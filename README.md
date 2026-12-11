@@ -57,3 +57,19 @@ curl -s -o /dev/null -w '%{http_code}\n' http://zms.test:8081/page-inexistante
 - Mathis a ouvert les PR du site, du Dockerfile, du script de déploiement et du script de statistiques.
 - Zineddine a relu les PR du site et du Dockerfile.
 - Sami a relu les PR des scripts de déploiement et de statistiques.
+
+## Captures de validation
+
+Ces images reprennent les sorties des commandes exécutées sur Ubuntu.
+
+### Déploiement
+
+![Sortie de deploy.sh se terminant par Déploiement réussi](docs/captures/deploiement.png)
+
+### Statistiques
+
+![Sortie de stats.sh avec les quatre indicateurs demandés](docs/captures/statistiques.png)
+
+### Domaine local
+
+![Contenu HTML renvoyé par curl sur zms.test:8081](docs/captures/domaine.png)
