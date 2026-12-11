@@ -11,3 +11,18 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 # Récupérer les dernières modifications sans créer de commit de fusion.
 git pull --ff-only
+
+# Construire l'image avant de remplacer le conteneur existant.
+docker build -t projet-final .
+
+# Chercher le conteneur existant sans masquer un éventuel échec de Docker.
+existing=$(docker ps -aq --filter 'name=^/site$')
+
+# Supprimer l'ancien conteneur seulement s'il existe.
+if [[ -n "$existing" ]]; then
+    # Arrêter et supprimer l'ancien conteneur.
+    docker rm -f "$existing"
+fi
+
+# Publier Apache sur le port 8081 du serveur Ubuntu.
+docker run -d --name site -p 8081:80 projet-final
