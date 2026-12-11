@@ -23,10 +23,22 @@ cd ~/serveur/projet-final
 ls -l scripts/
 ```
 
-Les deux scripts doivent être exécutables dès le clone. Dans le fichier `/etc/hosts` d’Ubuntu, ajouter la ligne suivante une seule fois :
+Les deux scripts doivent être exécutables dès le clone. Ouvrir `/etc/hosts` avec les droits nécessaires depuis Ubuntu.
+
+```bash
+sudoedit /etc/hosts
+```
+
+Ajouter la ligne suivante une seule fois, puis enregistrer et quitter.
 
 ```text
 127.0.0.1 zms.test
+```
+
+Vérifier que `zms.test` pointe vers `127.0.0.1`.
+
+```bash
+getent hosts zms.test
 ```
 
 Depuis la branche `main`, lancer le premier déploiement et vérifier l’accès :
