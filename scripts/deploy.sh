@@ -26,3 +26,9 @@ fi
 
 # Publier Apache sur le port 8081 du serveur Ubuntu.
 docker run -d --name site -p 8081:80 projet-final
+
+# Attendre brièvement que le serveur Apache réponde.
+curl --fail --silent --show-error --retry 5 --retry-connrefused --retry-delay 1 --max-time 5 --output /dev/null http://localhost:8081/
+
+# Confirmer que le site répond.
+printf 'Déploiement réussi\n'
