@@ -74,6 +74,7 @@ curl -s -o /dev/null -w '%{http_code}\n' http://zms.test:8081/page-inexistante
 ## Captures de validation
 
 Ces images reprennent les sorties des commandes exécutées sur Ubuntu.
+Le test a volontairement généré une erreur 404
 
 ### Déploiement
 
