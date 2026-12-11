@@ -1,4 +1,3 @@
-
 #!/usr/bin/env bash
 
 # Signaler les erreurs, y compris dans les pipelines.
