@@ -66,6 +66,16 @@ curl -s -o /dev/null -w '%{http_code}\n' http://zms.test:8081/page-inexistante
 ./scripts/stats.sh
 ```
 
+## Commande deployer
+
+Pour lancer le déploiement depuis un autre dossier, ajouter cet alias à `~/.bashrc` dans Ubuntu :
+
+```bash
+alias deployer='bash "$HOME/serveur/projet-final/scripts/deploy.sh"'
+```
+
+Ouvrir une nouvelle session Bash ou recharger la configuration avec `source ~/.bashrc`, puis lancer `deployer`. Si le dépôt a été cloné ailleurs, adapter le chemin dans l’alias.
+
 ## Répartition
 
 - Mathis a ouvert les PR du site, du Dockerfile, du script de déploiement et du script de statistiques.
