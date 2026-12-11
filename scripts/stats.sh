@@ -18,5 +18,11 @@ if ! requests=$(printf '%s\n' "$logs" | grep -E '^([^ ]+ )[^ ]+ [^ ]+ \[[^]]+\] 
     exit 1
 fi
 
-# Afficher les requêtes extraites.
-printf '%s\n' "$requests"
+# Compter toutes les requêtes.
+total=$(printf '%s\n' "$requests" | wc -l | tr -d '[:space:]')
+
+# Compter les codes 404 dans la neuvième colonne, y compris si le compte vaut zéro.
+errors=$(printf '%s\n' "$requests" | cut -d ' ' -f9 | awk '$0 == "404" { count++ } END { print count+0 }')
+
+# Afficher les compteurs.
+printf 'Requêtes : %s\nErreurs 404 : %s\n' "$total" "$errors"
