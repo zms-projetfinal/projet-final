@@ -52,7 +52,18 @@ Sur une VM Multipass, cloud-init peut régénérer ce fichier au démarrage. Si 
 
 ### Premier déploiement
 
-Le script remplace le conteneur nommé `site`. Vérifier que ce nom et le port 8081 sont réservés au projet. Depuis la branche `main`, exécuter les commandes suivantes.
+Avant de lancer le script, vérifier dans Ubuntu qui utilise le port TCP 8081 et si un conteneur nommé `site` existe déjà.
+
+```bash
+ss -ltn 'sport = :8081'
+docker ps -a --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}'
+```
+
+- **Premier lancement** — Si `ss` affiche uniquement l’en-tête, vérifier aussi dans Docker que le port 8081 et le nom `site` sont libres. Si les deux sont disponibles, le déploiement peut commencer.
+- **Mise à jour** — Une ligne `LISTEN` sur 8081 est normale si le conteneur `site` du projet utilise déjà la redirection `8081->80/tcp`. Le script remplace ce conteneur, même s’il est arrêté.
+- **Conflit** — Si un autre service occupe le port ou si le nom `site` appartient à un autre projet, régler le conflit avant de lancer le script.
+
+Depuis la branche `main`, lancer le déploiement et tester le domaine local.
 
 ```bash
 ./scripts/deploy.sh
