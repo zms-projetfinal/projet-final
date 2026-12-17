@@ -13,6 +13,7 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 if ! docker info >/dev/null 2>&1; then
     # Indiquer comment diagnostiquer le problème avec le compte courant.
     printf '%s\n' 'Échec du déploiement : Docker est inaccessible. Vérifiez le service Docker et les droits du compte avec docker info.' >&2
+    # Signaler l’échec à la commande qui a lancé le script.
     exit 1
 fi
 
