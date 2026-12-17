@@ -3,6 +3,7 @@
 Projet final Linux, GitHub et Docker. Le site se trouve dans `site/` et tourne avec Apache dans un conteneur basé sur `php:8.4-apache`. Docker publie le port 80 du conteneur sur le port 8081 d’Ubuntu.
 
 [Voir les étapes d’installation](#installation-sur-ubuntu)
+
 ## Installation sur Ubuntu
 
 Installer Git, Docker et curl si ces outils manquent. Sur Ubuntu avec systemd, par exemple dans une VM Multipass :
@@ -15,16 +16,21 @@ sudo systemctl enable --now docker
 
 Vérifier que le compte qui lancera les scripts peut accéder à Docker avec `docker info`. Sur une VM de TP dédiée, un administrateur peut ajouter ce compte au groupe `docker` avec `sudo usermod -aG docker "$USER"`. Ce groupe donne des privilèges équivalents à ceux de root. Après l’ajout, fermer puis rouvrir la session Ubuntu et refaire le test.
 
-Cloner le projet :
+Cloner le projet dans un dossier libre. Les commandes suivantes s’exécutent dans Ubuntu.
 
 ```bash
 mkdir -p ~/serveur
+umask 022
 git clone https://github.com/zms-projetfinal/projet-final.git ~/serveur/projet-final
 cd ~/serveur/projet-final
 ls -l scripts/
 ```
 
-Les deux scripts doivent être exécutables dès le clone. Ouvrir `/etc/hosts` avec les droits nécessaires depuis Ubuntu.
+Les deux scripts doivent afficher `-rwxr-xr-x` dès le clone. Git conserve le droit d’exécution. Le masque `022` retire les droits d’écriture du groupe et des autres utilisateurs pour les nouveaux fichiers.
+
+### Domaine local
+
+Ouvrir `/etc/hosts` avec les droits nécessaires dans Ubuntu.
 
 ```bash
 sudoedit /etc/hosts
@@ -42,12 +48,18 @@ Vérifier que `zms.test` pointe vers `127.0.0.1`.
 getent hosts zms.test
 ```
 
-Depuis la branche `main`, lancer le premier déploiement et vérifier l’accès :
+Sur une VM Multipass, cloud-init peut régénérer ce fichier au démarrage. Si `getent hosts zms.test` ne renvoie rien après un redémarrage, rétablir la ligne avec `sudoedit /etc/hosts` puis vérifier à nouveau.
+
+### Premier déploiement
+
+Le script remplace le conteneur nommé `site`. Vérifier que ce nom et le port 8081 sont réservés au projet. Depuis la branche `main`, exécuter les commandes suivantes.
 
 ```bash
 ./scripts/deploy.sh
 curl http://zms.test:8081/
 ```
+
+Attendre **Déploiement réussi**, puis vérifier que le HTML contient le titre de la page. Une première tentative de connexion peut échouer pendant le démarrage d’Apache. Le script réessaie jusqu’à cinq fois.
 
 Le domaine `zms.test` est configuré dans Ubuntu. Depuis le navigateur du Mac, utiliser l’adresse IP de la VM indiquée par `multipass list`, avec le port 8081.
 
@@ -67,6 +79,8 @@ curl -s -o /dev/null -w '%{http_code}\n' http://zms.test:8081/page-inexistante
 ./scripts/stats.sh
 ```
 
+Chaque déploiement crée un nouveau conteneur avec ses propres journaux. Le contrôle HTTP de `deploy.sh` compte déjà comme une requête.
+
 ## Commande deployer
 
 Pour lancer le déploiement depuis un autre dossier, ajouter cet alias à `~/.bashrc` dans Ubuntu :
@@ -85,8 +99,7 @@ Ouvrir une nouvelle session Bash ou recharger la configuration avec `source ~/.b
 
 ## Captures de validation
 
-Ces images reprennent les sorties des commandes exécutées sur Ubuntu.
-Le test a volontairement généré une erreur 404
+Ces trois captures du terminal Ubuntu ont été obtenues avec `tmux capture-pane` puis exportées en PNG. Après le déploiement, nous avons testé le domaine, la page de contact et une adresse inexistante pour provoquer une erreur 404.
 
 ### Déploiement
 
